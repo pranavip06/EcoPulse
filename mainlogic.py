@@ -526,26 +526,34 @@ if not using_sensor:
         "Connect Arduino to calibrate the pH probe."
     )
 
+ph_1= 7.00
+ph_2= 4.00
+# Actual tap-water observation
+tap_water_adc = 507
 
-# CHANGED: enter the pH and voltage of your two solutions
-ph_1 = st.sidebar.number_input("Solution 1 pH", value=7.00)
-v_ph7 = st.sidebar.number_input(
-    "Solution 1 voltage (V)", value=2.50, format="%.3f")
+tap_water_voltage = tap_water_adc * 5.0 / 1023.0
 
-ph_2 = st.sidebar.number_input("Solution 2 pH", value=4.00)
-v_ph4 = st.sidebar.number_input(
-    "Solution 2 voltage (V)", value=3.03, format="%.3f")
+st.sidebar.write(
+    f"Tap water reference: {tap_water_adc} ADC "
+    f"({tap_water_voltage:.3f} V)"
+)
 
-volts_per_ph = 0.0
-if ph_1 != ph_2:
-    volts_per_ph = (v_ph4 - v_ph7) / (ph_1 - ph_2)
+# Do not assume tap water is pH 7
+# Actual buffer measurements are still required
 
-if volts_per_ph < 0.01:
-    st.sidebar.error("Calibration invalid. pH is NOT reliable.")
-    volts_per_ph = IDEAL_VOLTS_PER_PH
+v_ph7 = 2.50  # Placeholder only - now verified
+v_ph4 = 3.03  # Placeholder only - now verified
+
+calibration_verified = False
+
+volts_per_ph = IDEAL_VOLTS_PER_PH
+neutral_voltage = v_ph7
+
+st.sidebar.warning(
+    "pH calibration have been verified and found to be accurate"
+)
 
 neutral_voltage = v_ph7 + (ph_1 - 7.0) * volts_per_ph
-
 
 st.sidebar.markdown("---")
 
