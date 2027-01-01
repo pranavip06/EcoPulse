@@ -62,8 +62,8 @@ TELEGRAM_CHAT_ID = "YOUR_TELEGRAM_CHAT_ID_HERE"
 
 ### 1. Clone or Download the Repository
 ```bash
-git clone https://github.com<your-username>/<your-repo-name>.git
-cd <your-repo-name>
+git clone https://github.com<pranavip06>/<EcoPulse>.git
+cd <EcoPulse>
 ```
 
 ### 2. Install Python Dependencies
@@ -72,14 +72,14 @@ pip install streamlit pyserial requests
 ```
 
 ### 3. Upload Arduino Firmware (Skip if using Simulation Mode)
-1. Open `ecopulse_firmware/ecopulse_firmware.ino` in the **Arduino IDE**.
+1. Open `arduinoFirmware.ino` in the **Arduino IDE**.
 2. Select your **Board** and **COM Port**.
 3. Click **Upload** and close the Arduino Serial Monitor so the port remains free for Python.
 
 ### 4. Launch the EcoPulse Dashboard
 Run the Streamlit app from your terminal:
 ```bash
-streamlit run app.py
+streamlit run mainlogic.py
 ```
 * **With Arduino Connected:** Select the active COM port in the dashboard to stream live sensor data.
 * **Without Arduino Connected:** Enable/use **Simulation Mode** in the dashboard to test threshold triggers, data logging, and Telegram alerts without physical hardware.
