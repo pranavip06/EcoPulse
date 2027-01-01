@@ -347,16 +347,21 @@ def read_latest_raw(connection):
     return latest
 
 
-def raw_to_ph(raw, neutral_voltage, volts_per_ph):
+def raw_to_ph(raw, v_ph7, v_ph4):
 
     voltage = raw * 5.0 / 1023.0
 
+    voltage_difference = v_ph4 - v_ph7
+
+    if abs(voltage_difference) < 0.05:
+        raise ValueError("Invalid pH calibration")
+
     ph = 7.0 + (
-        neutral_voltage - voltage
-    ) / volts_per_ph
+        (voltage - v_ph7) * (4.0 - 7.0)
+        / voltage_difference
+    )
 
     return max(0.0, min(14.0, ph))
-
 
 def evaluate(ph, turbidity, tds):
 
