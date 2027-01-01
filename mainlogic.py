@@ -617,11 +617,7 @@ if using_sensor:
                 # CHANGED: show the live voltage for calibration
                 st.sidebar.write("Raw {:.0f} = {:.3f} V".format(raw, raw * 5 / 1023))
 
-                st.session_state.last_ph = raw_to_ph(
-                    raw,
-                    neutral_voltage,
-                    volts_per_ph
-                )
+                st.session_state.last_ph = raw_to_ph(raw, v_ph7, v_ph4)
 
         ph = st.session_state.last_ph
 
